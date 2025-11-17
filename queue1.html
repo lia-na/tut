@@ -10,14 +10,91 @@
 <body>
     <body style="background-color: rgb(239, 216, 237);"></body>
     <h1 style = "text-align: center;">А теперь 🤏 обо мне</h1>
-    <h2>   Я студентка 1-го курса ФКН ВГУ и это мой первый сайт! </h2>
-    <h2>   А кто-нибудь знает, где можно достать билеты на The Weeknd? </h2>
-    <p style = "text-align: center;"> <img src = "66.10.25.jpg" alt = "Здесь сидит кoт" width = "500" ></p>
+    <h2 style = "text-align: center;"> Я студентка 1-го курса ФКН ВГУ и это мой первый сайт! </h2>
+    <h2 style = "text-align: center;">  А кто-нибудь знает, где можно достать билеты на The Weeknd? </h2>
+    <p style = "text-align: center;"> <img src = "66.10.25.jpg" alt = "Здесь картинка" width = "700" ></p>
     <a href = "index.html"> НАЗАД </a>
 
-    <div style = "text-align: center;
-    margin-top: 200px;">
-    <a href = "https://t.me/Liana_li_lia" class="lyboy">  | КОНТАКТЫ |</a>
+   
+
+
+
+    <div style="max-width: 600px; margin: 50px auto; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <h2 style="text-align: center; color: #333;">Если знаете!</h2>
+        
+        <form id="feedbackForm">
+            <div style="margin-bottom: 15px;">
+                <label for="name" style="display: block; margin-bottom: 5px; font-weight: bold;">Имя:</label>
+                <input type="text" id="name" name="name" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+                <input type="email" id="email" name="email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label for="comment" style="display: block; margin-bottom: 5px; font-weight: bold;">Комментарий:</label>
+                <textarea id="comment" name="comment" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; resize: vertical;"></textarea>
+            </div>
+            
+            <button type="submit" style="width: 100%; padding: 12px; background-color: #8a2be2; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold;">
+                Отправить
+            </button>
+        </form>
+        
+        <div id="message" style="margin-top: 20px;"></div>
     </div>
+
+    <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        
+       
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const comment = document.getElementById('comment').value.trim();
+        const messageDiv = document.getElementById('message');
+        
+       
+        if (!name || !email || !comment) {
+            showMessage('Пожалуйста, заполните все поля!', 'error');
+            return;
+        }
+        
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showMessage('Пожалуйста, введите корректный email адрес!', 'error');
+            return;
+        }
+        
+    
+        showMessage(`Привет, ${name}! Спасибо за ваш комментарий: "${comment}". Мы свяжемся с вами по адресу: ${email}`, 'success');
+        
+      
+        document.getElementById('feedbackForm').reset();
+    });
+
+    function showMessage(text, type) {
+        const messageDiv = document.getElementById('message');
+        messageDiv.innerHTML = text;
+        messageDiv.style.padding = '15px';
+        messageDiv.style.borderRadius = '5px';
+        messageDiv.style.marginTop = '20px';
+        
+        if (type === 'error') {
+            messageDiv.style.backgroundColor = '#ffebee';
+            messageDiv.style.color = '#c62828';
+            messageDiv.style.border = '1px solid #ffcdd2';
+        } else if (type === 'success') {
+            messageDiv.style.backgroundColor = '#e8f5e9';
+            messageDiv.style.color = '#2e7d32';
+            messageDiv.style.border = '1px solid #c8e6c9';
+        }
+    }
+    </script>
+
+    <div style = "text-align: center; margin-top: 200px;"></div>
 </body>
 </html>
