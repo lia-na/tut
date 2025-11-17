@@ -6,3 +6,52 @@
     font-weight: weight;
     font-style: normal;
 }
+
+.lyboy, a {
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.lyboy:hover, a:hover {
+    transform: scale(1.1);
+    color: #8a2be2 !important;
+    text-decoration: none;
+}
+
+
+img {
+    transition: transform 0.3s ease;
+    border-radius: 10px;
+}
+
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+}
+
+
+body {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+h1, h2 {
+    animation: slideIn 1s ease-out;
+}
+
+@keyframes slideIn {
+    from { 
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to { 
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
